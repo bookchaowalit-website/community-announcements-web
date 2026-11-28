@@ -31,6 +31,7 @@ flowchart LR
   COPY -->|"clipboard unavailable"| CPMSG["message: copy not available"]
   WRITE --> TABS["storage event refreshes other tabs"]
   WRITE -->|"storage blocked or full"| MEM["kept in memory for this visit only"]
+  SRV["server request error: instrumentation onRequestError"] -. "only if DSN set, same scrub" .-> SENTRY
   PAGE -. "error, only if NEXT_PUBLIC_SENTRY_DSN set" .-> SENTRY["Sentry, errors only: beforeSend drops request, user, breadcrumbs, extra, stack vars and URL queries"]
   MCPCALL["MCP client POST /api/mcp"] --> MCP{"method"}
   MCP -->|"initialize"| INIT["protocol info only"]
