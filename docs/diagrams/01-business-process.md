@@ -12,7 +12,7 @@ flowchart LR
   PUSH -. "no auto deploy: Git link names old repo [ต้องยืนยัน]" .-> VERCEL["Vercel project"]
   OWNER["owner runs Vercel CLI deploy, separate from CI"] --> VERCEL
   VERCEL --> SITE["live site"]
-  SITE --> PAGE["app/page.tsx client page"]
+  SITE -. "live lags main until Git relink, 1bdb723 on 2026-10-23 [ต้องยืนยัน]" .-> PAGE["app/page.tsx client page, as in main"]
   PAGE --> LOAD{"localStorage announcements-v2 readable and valid?"}
   LOAD -->|"no, bad JSON or blocked"| SEED["3 sample notices"]
   LOAD -->|yes| LIST["saved notices via parseNotices, bad entries dropped"]
@@ -20,16 +20,22 @@ flowchart LR
   LIST --> VIEW
   VIEW --> ADD{"compose: headline and body filled?"}
   ADD -->|no| NOOP["list unchanged, nothing written"]
-  ADD -->|yes| WRITE["addNotice: new notice first, empty desk becomes General, date only if Published"]
+  ADD -->|yes| ADDN["addNotice: new notice first, empty desk becomes General, date only if Published"]
+  ADDN --> WRITE["save board to localStorage"]
   VIEW --> RM["Remove, toast with Undo"]
-  RM --> WRITE
+  RM --> DEL["remove: latest saved board minus this notice"]
+  DEL --> WRITE
+  DEL --> UNDO["Undo in toast: restoreNotice puts it back before its old neighbour"]
+  UNDO --> WRITE
   VIEW --> COPY["Copy as text via clipboard"]
   COPY -->|"clipboard unavailable"| CPMSG["message: copy not available"]
   WRITE --> TABS["storage event refreshes other tabs"]
   WRITE -->|"storage blocked or full"| MEM["kept in memory for this visit only"]
   PAGE -. "error, only if NEXT_PUBLIC_SENTRY_DSN set" .-> SENTRY["Sentry, errors only: beforeSend drops request, user, breadcrumbs, extra, stack vars and URL queries"]
   MCPCALL["MCP client POST /api/mcp"] --> MCP{"method"}
-  MCP -->|"initialize, tools/list, tools/call list_notices or get_notice"| TOOLS["list_notices and get_notice over the 3 samples"]
+  MCP -->|"initialize"| INIT["protocol info only"]
+  MCP -->|"tools/list"| SCHEMA["tool schemas only"]
+  MCP -->|"tools/call list_notices or get_notice"| TOOLS["reads the 3 samples"]
   MCP -->|"unknown tool or status, unknown method, bad JSON"| RPCERR["JSON-RPC error, HTTP 400"]
 ```
 
