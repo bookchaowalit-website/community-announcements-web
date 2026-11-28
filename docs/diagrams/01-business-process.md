@@ -9,10 +9,9 @@ Last reviewed: 2026-11-28 · commit `cb9e477`
 ```mermaid
 flowchart LR
   PUSH["push to main"] --> CI["CI: shared Node workflow + security scan"]
-  PUSH -. "no auto deploy: Git link names old repo [ต้องยืนยัน]" .-> VERCEL["Vercel project"]
-  OWNER["owner runs Vercel CLI deploy, separate from CI"] --> VERCEL
-  VERCEL --> SITE["live site"]
-  SITE -. "live lags main until Git relink, 1bdb723 on 2026-10-23 [ต้องยืนยัน]" .-> PAGE["app/page.tsx client page, as in main"]
+  PUSH -->|"Vercel Git link deploys main, verified 2026-11-28"| VERCEL["Vercel project"]
+  VERCEL -->|"production = main HEAD dc75ad7, latest deploy via Vercel CLI, verified 2026-11-28"| SITE["live site"]
+  SITE --> PAGE["app/page.tsx client page, as in main"]
   PAGE --> LOAD{"localStorage announcements-v2 readable and valid?"}
   LOAD -->|"no, bad JSON or blocked"| SEED["3 sample notices"]
   LOAD -->|yes| LIST["saved notices via parseNotices, bad entries dropped"]
@@ -50,16 +49,16 @@ Sources: `app/page.tsx`, `lib/announcements.ts`, `lib/use-stored-state.ts`, `app
 
 ## To-Be
 
-ไม่มี To-Be ที่เขียนไว้ สำหรับกระบวนการของแอป (`PRODUCT.md` ระบุเฉพาะสิ่งที่ไม่ทำ และเป้าหมาย deploy ผ่าน Vercel Git ซึ่งอยู่ในตาราง Gap)
+ไม่มี To-Be ที่เขียนไว้ สำหรับกระบวนการของแอป (`PRODUCT.md` ระบุเฉพาะสิ่งที่ไม่ทำ และเป้าหมาย deploy ผ่าน Vercel Git ซึ่งทำแล้ว ดูตาราง Gap)
 
 ## Gap
 
 | ID | As-Is → To-Be | Status | Owner | Evidence |
 |---|---|---|---|---|
-| G1 | push ไป main ไม่ deploy (Vercel link ชี้ repo เดิม deploy ด้วย CLI) → Vercel Git เชื่อม repo นี้ push แล้ว deploy | decide | owner | `PRODUCT.md` §Live URL and deploy state (owner action D9, เขียนไว้ 2026-10-23) |
+| G1 | push ไป main ไม่ deploy (Vercel link ชี้ repo เดิม deploy ด้วย CLI) → Vercel Git เชื่อม repo นี้ push แล้ว deploy | done | owner | `PRODUCT.md` §Live URL and deploy state (owner action D9, เขียนไว้ 2026-10-23); Vercel API 2026-11-28: project `bookchaowalit-announcements-frontend` Git link → `bookchaowalit-website/community-announcements-web`, production branch `main` |
 | G2 | ไม่มี To-Be ของกระบวนการ (ฟีเจอร์ใหม่ เช่น เก็บข้อมูลฝั่ง server) → owner กำหนดหรือยืนยันว่าคงเป็นเดโมในเบราว์เซอร์ | decide | owner | ไม่มีใน `PRODUCT.md` ส่วน What does not work |
 
 ## Open questions
 
-- สถานะ Vercel Git link ปัจจุบัน [ต้องยืนยัน]: `PRODUCT.md` เขียนไว้ 2026-10-23 ว่า push ไป main ไม่ deploy; ตรวจที่ Vercel ก่อนเชื่อว่ายังเป็นจริง
+- เรื่อง deploy ไม่มีคำถามค้าง: Vercel Git link ชี้ repo นี้ branch `main` (ตรวจ 2026-11-28) production = main HEAD dc75ad7
 - ข้อจำกัดข้ามแท็บที่บันทึกไว้ใน `PRODUCT.md` §Known limits ยังไม่มี To-Be ว่าจะแก้หรือไม่
