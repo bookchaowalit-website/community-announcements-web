@@ -4,7 +4,7 @@ A browser-only notice board: write a notice (headline, body, desk, state Draft /
 the board, search headline, body and desk, filter by state, copy a notice as text or remove it. A Published notice is
 dated the day it is pinned. The board starts with three sample notices and is kept in this browser's localStorage.
 
-Live: https://announcements.bookchaowalit.com (deployed by Vercel CLI; it can lag `main`, see `PRODUCT.md`).
+Live: https://announcements.bookchaowalit.com (Vercel project Git-linked to `main`, a push to `main` starts a deploy; see `PRODUCT.md`).
 
 ## What it does not do
 

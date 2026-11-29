@@ -40,12 +40,10 @@ A portfolio visitor who wants to see a small compose-and-board UI for public not
 ## Live URL and deploy state
 
 - Live: https://announcements.bookchaowalit.com (HTTP 200 on 2026-10-23).
-- The Vercel project `bookchaowalit-announcements-frontend` is deployed only by CLI (last production 2026-10-23, CLI
-  deploy of commit 1bdb723, the Next 16.4.2 security patch) and its Git link names the old repository
-  `bookchaowalit/bookchaowalit-announcements-frontend`, so a push to `main` does not deploy. The live site lags
-  `main` (no Sentry, template MCP route, fixed "23 Aug 2026" date) until the owner reconnects Vercel Git to this
-  repository (owner action D9). `NEXT_PUBLIC_SENTRY_DSN` is already set on the Vercel project (Sentry project
-  `community-announcements-web`, org `personal-yu0`).
+- The Vercel project `bookchaowalit-announcements-frontend` is Git-linked to this repository with production branch
+  `main`, so a push to `main` starts a production deploy (production updates once the build succeeds) (verified 2026-11-28 via the Vercel API). Production was at `main` HEAD dc75ad7
+  on that date (that deploy was a Vercel CLI redeploy of `main`; later pushes deploy through the Git link). CI and the Vercel deploy run separately. `NEXT_PUBLIC_SENTRY_DSN` is
+  already set on the Vercel project (Sentry project `community-announcements-web`, org `personal-yu0`).
 
 ## Boundaries
 
